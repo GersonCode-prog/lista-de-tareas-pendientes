@@ -61,3 +61,24 @@ export function describeDueDate(iso, completed = false, today = new Date()) {
   if (diff <= 7) return { label: `En ${diff} días`, tone: 'info' }
   return { label: formatDate(iso, today), tone: 'neutral' }
 }
+
+const relative = new Intl.RelativeTimeFormat('es', { numeric: 'auto' })
+
+/** "hace 5 minutos", "ayer", "hace 3 días"… */
+export function formatRelative(isoDateTime, now = new Date()) {
+  const date = new Date(isoDateTime)
+  if (Number.isNaN(date.getTime())) return ''
+  const seconds = Math.round((date - now) / 1000)
+  const abs = Math.abs(seconds)
+  if (abs < 45) return 'hace un momento'
+  if (abs < 3600) return relative.format(Math.round(seconds / 60), 'minute')
+  if (abs < 86400) return relative.format(Math.round(seconds / 3600), 'hour')
+  if (abs < 86400 * 30) return relative.format(Math.round(seconds / 86400), 'day')
+  return new Intl.DateTimeFormat('es', { day: 'numeric', month: 'short', year: 'numeric' }).format(date)
+}
+
+export function addDays(date, days) {
+  const next = new Date(date)
+  next.setDate(next.getDate() + days)
+  return next
+}

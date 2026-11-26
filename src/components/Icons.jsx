@@ -37,13 +37,6 @@ export const TrashIcon = (p) => (
   </Icon>
 )
 
-export const EditIcon = (p) => (
-  <Icon {...p}>
-    <path d="M12 20h9" />
-    <path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z" />
-  </Icon>
-)
-
 export const SearchIcon = (p) => (
   <Icon {...p}>
     <circle cx="11" cy="11" r="7" />
@@ -64,35 +57,10 @@ export const MoonIcon = (p) => (
   </Icon>
 )
 
-export const GripIcon = (p) => (
-  <Icon {...p}>
-    <circle cx="9" cy="6" r="1" />
-    <circle cx="15" cy="6" r="1" />
-    <circle cx="9" cy="12" r="1" />
-    <circle cx="15" cy="12" r="1" />
-    <circle cx="9" cy="18" r="1" />
-    <circle cx="15" cy="18" r="1" />
-  </Icon>
-)
-
 export const CalendarIcon = (p) => (
   <Icon {...p}>
     <rect x="3" y="4" width="18" height="18" rx="2" />
     <path d="M16 2v4M8 2v4M3 10h18" />
-  </Icon>
-)
-
-export const TagIcon = (p) => (
-  <Icon {...p}>
-    <path d="M20.59 13.41 13.42 20.58a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82Z" />
-    <circle cx="7" cy="7" r="1.5" />
-  </Icon>
-)
-
-export const FlagIcon = (p) => (
-  <Icon {...p}>
-    <path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z" />
-    <path d="M4 22v-7" />
   </Icon>
 )
 
@@ -102,22 +70,105 @@ export const XIcon = (p) => (
   </Icon>
 )
 
-export const SlidersIcon = (p) => (
+export const BoardIcon = (p) => (
   <Icon {...p}>
-    <path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6" />
+    <rect x="3" y="3" width="18" height="18" rx="2" />
+    <path d="M9 3v18M15 3v12" />
   </Icon>
 )
 
-export const NoteIcon = (p) => (
+export const ListIcon = (p) => (
   <Icon {...p}>
-    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z" />
-    <path d="M14 2v6h6M16 13H8M16 17H8M10 9H8" />
+    <path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01" />
   </Icon>
 )
 
-export const SparklesIcon = (p) => (
+export const ChevronDownIcon = (p) => (
   <Icon {...p}>
-    <path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9Z" />
-    <path d="M19 15l.9 2.1L22 18l-2.1.9L19 21l-.9-2.1L16 18l2.1-.9Z" />
+    <path d="m6 9 6 6 6-6" />
   </Icon>
 )
+
+export const ArrowUpDownIcon = (p) => (
+  <Icon {...p}>
+    <path d="m7 15 5 5 5-5M7 9l5-5 5 5" />
+  </Icon>
+)
+
+export const UserIcon = (p) => (
+  <Icon {...p}>
+    <circle cx="12" cy="8" r="4" />
+    <path d="M4 21a8 8 0 0 1 16 0" />
+  </Icon>
+)
+
+export const KeyboardIcon = (p) => (
+  <Icon {...p}>
+    <rect x="2" y="5" width="20" height="14" rx="2" />
+    <path d="M6 9h.01M10 9h.01M14 9h.01M18 9h.01M6 13h.01M18 13h.01M8 16h8" />
+  </Icon>
+)
+
+/* Íconos de tipo de incidencia: cuadros de color con símbolo blanco */
+export function IssueTypeIcon({ type, size = 16, title }) {
+  const shapes = {
+    tarea: (
+      <>
+        <rect width="16" height="16" rx="3" fill="#4bade8" />
+        <path d="M4.5 8.2 7 10.6l4.6-5" fill="none" stroke="#fff" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
+      </>
+    ),
+    historia: (
+      <>
+        <rect width="16" height="16" rx="3" fill="#63ba3c" />
+        <path d="M5.2 3.8h5.6v8.6L8 10.3l-2.8 2.1Z" fill="#fff" />
+      </>
+    ),
+    bug: (
+      <>
+        <rect width="16" height="16" rx="3" fill="#e5493a" />
+        <circle cx="8" cy="8" r="3.2" fill="#fff" />
+      </>
+    ),
+  }
+  return (
+    <svg width={size} height={size} viewBox="0 0 16 16" role={title ? 'img' : undefined} aria-label={title} aria-hidden={title ? undefined : 'true'}>
+      {title && <title>{title}</title>}
+      {shapes[type] ?? shapes.tarea}
+    </svg>
+  )
+}
+
+/* Íconos de prioridad: flechas y barras al estilo de los gestores de incidencias */
+export function PriorityIcon({ priority, size = 16, title }) {
+  const red = '#e2483d'
+  const orange = '#e97f33'
+  const yellow = '#d97008'
+  const blue = '#0065ff'
+  const shapes = {
+    'mas-alta': (
+      <path d="M3 9.5 8 5l5 4.5M3 13 8 8.5l5 4.5" stroke={red} />
+    ),
+    alta: <path d="M3 10.5 8 6l5 4.5" stroke={orange} />,
+    media: <path d="M3 6.5h10M3 10.5h10" stroke={yellow} />,
+    baja: <path d="M3 6 8 10.5 13 6" stroke={blue} />,
+    'mas-baja': <path d="M3 3.5 8 8l5-4.5M3 7 8 11.5 13 7" stroke={blue} />,
+  }
+  return (
+    <svg
+      width={size}
+      height={size}
+      viewBox="0 0 16 16"
+      fill="none"
+      strokeWidth="2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      role={title ? 'img' : undefined}
+      aria-label={title}
+      aria-hidden={title ? undefined : 'true'}
+    >
+      {title && <title>{title}</title>}
+      {shapes[priority] ?? shapes.media}
+    </svg>
+  )
+}
